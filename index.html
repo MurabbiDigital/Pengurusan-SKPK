@@ -1,1 +1,97 @@
 
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>e-SKPK | PPD Pekan</title>
+<style>
+:root{--navy:#10243b;--blue:#1769aa;--bg:#f3f6fa;--white:#fff;--text:#243449;--muted:#718096}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
+header{background:var(--navy);color:white;padding:22px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-size:23px;font-weight:bold}
+.brand small{display:block;font-size:12px;font-weight:normal;margin-top:6px;color:#c7d8e9}
+header span{font-size:12px;color:#d8e8f8}
+.container{max-width:1200px;margin:auto;padding:25px 18px}
+.welcome{background:linear-gradient(120deg,#1769aa,#12395f);color:white;padding:27px;border-radius:16px;margin-bottom:22px}
+.welcome h1{margin:0 0 9px;font-size:25px}
+.welcome p{margin:0;color:#e2efff;line-height:1.5}
+.section-title{font-size:19px;margin:25px 0 14px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:13px}
+.stat,.card{background:white;border-radius:13px;padding:18px;box-shadow:0 3px 12px #152c4410}
+.stat small{color:var(--muted)}
+.stat strong{display:block;font-size:25px;margin-top:9px;color:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.card h3{font-size:16px;margin:0 0 9px}
+.card p{font-size:13px;color:var(--muted);line-height:1.5;min-height:38px}
+.card button,.action{border:0;background:var(--blue);color:white;padding:10px 14px;border-radius:8px;font-weight:bold;cursor:pointer}
+.card button:hover,.action:hover{background:#104e82}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
+.menu button{background:white;border:1px solid #dce4ee;border-radius:10px;padding:15px;text-align:left;color:var(--text);font-weight:bold;cursor:pointer}
+.menu button:hover{border-color:var(--blue);background:#edf6ff}
+.panel{background:white;padding:20px;border-radius:13px;margin-top:20px}
+.panel h2{font-size:18px;margin-top:0}
+#notice{background:#eaf4ff;padding:12px;border-radius:8px;color:#164d7b;display:none;margin-top:15px}
+footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
+@media(max-width:500px){header{padding:18px}.brand{font-size:20px}.container{padding:18px 13px}.welcome h1{font-size:22px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">e-SKPK <small>SISTEM PENGURUSAN STANDARD KUALITI PRASEKOLAH KEBANGSAAN 2.0</small></div>
+ <span>PPD PEKAN · PAHANG</span>
+</header>
+
+<main class="container">
+ <section class="welcome">
+  <h1>Dashboard e-SKPK</h1>
+  <p>Sistem pemantauan dan pengurusan kualiti prasekolah bagi sekolah-sekolah di bawah PPD Pekan.</p>
+ </section>
+
+ <h2 class="section-title">Ringkasan Sistem</h2>
+ <section class="stats">
+  <div class="stat"><small>Jumlah Prasekolah</small><strong>—</strong></div>
+  <div class="stat"><small>Penilaian Direkodkan</small><strong>—</strong></div>
+  <div class="stat"><small>Penilaian Selesai</small><strong>—</strong></div>
+  <div class="stat"><small>Evidens Dimuat Naik</small><strong>—</strong></div>
+ </section>
+
+ <h2 class="section-title">Lima Dimensi Kualiti SKPK 2.0</h2>
+ <section class="grid">
+  <div class="card"><h3>01 · Kualiti Guru dan PG/PPM</h3><p>Profil dan pelibatan profesional guru serta pembantu.</p><button onclick="show('Dimensi 1: Kualiti Guru dan PG/PPM')">Buka dimensi</button></div>
+  <div class="card"><h3>02 · Kualiti Tadbir Urus</h3><p>Petunjuk objektif dan subjektif tadbir urus prasekolah.</p><button onclick="show('Dimensi 2: Kualiti Tadbir Urus')">Buka dimensi</button></div>
+  <div class="card"><h3>03 · Kualiti Kurikulum</h3><p>Pengurusan kurikulum, PdP, sumber dan pentaksiran.</p><button onclick="show('Dimensi 3: Kualiti Kurikulum')">Buka dimensi</button></div>
+  <div class="card"><h3>04 · Pelibatan Ibu Bapa dan Komuniti</h3><p>Kerjasama prasekolah dengan ibu bapa dan komuniti.</p><button onclick="show('Dimensi 4: Pelibatan Ibu Bapa dan Komuniti')">Buka dimensi</button></div>
+  <div class="card"><h3>05 · Kesihatan, Pemakanan dan Keselamatan</h3><p>Kesihatan, pemakanan dan keselamatan persekitaran.</p><button onclick="show('Dimensi 5: Kesihatan, Pemakanan dan Keselamatan')">Buka dimensi</button></div>
+ </section>
+
+ <h2 class="section-title">Menu Pengurusan</h2>
+ <section class="menu">
+  <button onclick="show('Profil Prasekolah')">🏫 Profil Prasekolah</button>
+  <button onclick="show('Penilaian SKPK')">📝 Penilaian SKPK</button>
+  <button onclick="show('Pengurusan Evidens')">📁 Pengurusan Evidens</button>
+  <button onclick="show('Analisis dan Laporan')">📊 Analisis dan Laporan</button>
+  <button onclick="show('Sejarah Aktiviti')">🕘 Sejarah Aktiviti</button>
+  <button onclick="show('Pengurusan Pengguna')">👥 Pengurusan Pengguna</button>
+ </section>
+
+ <section class="panel">
+  <h2>Maklumat Sistem</h2>
+  <p>Sistem ini menggunakan instrumen Standard Kualiti Prasekolah Kebangsaan (SKPK) 2.0 sebagai rujukan penilaian.</p>
+  <div id="notice"></div>
+ </section>
+</main>
+
+<footer>e-SKPK · Pejabat Pendidikan Daerah Pekan · Pahang</footer>
+<script>
+function show(name){
+ const box=document.getElementById('notice');
+ box.style.display='block';
+ box.textContent=name+' — Modul ini akan dibangunkan dalam fasa seterusnya.';
+ box.scrollIntoView({behavior:'smooth',block:'center'});
+}
+</script>
+</body>
+</html>
+
